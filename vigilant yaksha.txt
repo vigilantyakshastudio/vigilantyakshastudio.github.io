@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigilant Yaksha Studio | Xiao Fan Merchandise</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#181C20',
+            obsidianLight: '#22282E',
+            mist: '#F4F7F6',
+            jade: '#0F4C45',
+            anemo: '#1F8A70',
+            anemoLight: '#2BB392',
+            gold: '#D4AF37',
+            goldLight: '#E8C85B',
+            slateText: '#2D3748'
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations and scrollbars */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #181C20;
+      color: #F4F7F6;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Subtle Anemo floating wind particle shimmer */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181C20;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0F4C45;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1F8A70;
+    }
+
+    /* Page transition */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-anemo selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-anemo/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Name -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-jade to-anemo flex items-center justify-center border border-gold/50 shadow-md group-hover:scale-105 transition-transform">
+            <!-- Custom Anemo / Yaksha Diamond Emblem SVG -->
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2L28 16L16 30L4 16L16 2Z" stroke="currentColor" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+              <path d="M16 7L23 16L16 25L9 16L16 7Z" fill="currentColor"/>
+              <circle cx="16" cy="16" r="2.5" fill="#0F4C45"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-white group-hover:text-gold transition-colors block leading-tight">
+              Vigilant Yaksha
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-anemoLight font-semibold block">
+              Studio
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-2 lg:space-x-4">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-white bg-jade/60 border border-anemo/40">
+            Home
+          </button>
+          <button onclick="navigateTo('shop')" data-nav="shop" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-obsidianLight transition-all">
+            Shop All
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-obsidianLight transition-all">
+            About the Studio
+          </button>
+          <button onclick="navigateTo('faq')" data-nav="faq" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-obsidianLight transition-all">
+            FAQ & Shipping
+          </button>
+        </nav>
+
+        <!-- Right Controls: Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleCart(true)" aria-label="Open shopping cart" class="relative p-3 rounded-xl bg-obsidianLight hover:bg-jade/70 border border-anemo/30 text-white transition-all flex items-center gap-2 group">
+            <svg class="w-5 h-5 text-anemoLight group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline text-sm font-medium">Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-obsidian bg-gold rounded-full">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl bg-obsidianLight border border-gray-700 text-gray-200 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-800 space-y-1">
+        <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-jade/60 text-white">
+          Home
+        </button>
+        <button onclick="navigateTo('shop'); toggleMobileMenu()" data-nav="shop" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-obsidianLight">
+          Shop All
+        </button>
+        <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-obsidianLight">
+          About the Studio
+        </button>
+        <button onclick="navigateTo('faq'); toggleMobileMenu()" data-nav="faq" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-obsidianLight">
+          FAQ & Shipping
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA (4 PAGES)                                           -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden bg-obsidian border-b border-anemo/30">
+        <!-- Decorative Geometric Background Pattern -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+          <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="yaksha-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="#1F8A70" stroke-width="1"/>
+                <circle cx="40" cy="40" r="3" fill="#D4AF37"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#yaksha-grid)" />
+          </svg>
+        </div>
+        <!-- Radial Glow -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-anemo/25 blur-[110px] rounded-full pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jade/50 border border-gold/40 text-gold text-xs font-semibold tracking-widest uppercase mb-6">
+            <span>✦</span> Liyue Adeptus Fan Collection <span>✦</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-wide leading-tight mb-6">
+            Vigilant Yaksha Studio
+          </h1>
+
+          <!-- Teal Accent Divider -->
+          <div class="w-28 h-1 bg-gradient-to-r from-transparent via-anemoLight to-transparent mx-auto mb-6 rounded-full"></div>
+
+          <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-gray-200 font-light leading-relaxed mb-10">
+            Curated fan-made apparel, enamel pins, and art inspired by the Conqueror of Demons.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="navigateTo('shop')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-anemo hover:bg-anemoLight text-white font-semibold text-base tracking-wide shadow-lg shadow-anemo/30 border border-gold/40 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <span>Explore the Collection</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+            <button onclick="navigateTo('about')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-obsidianLight/90 hover:bg-jade/40 text-gray-200 hover:text-white font-medium text-base border border-gray-700 transition-all">
+              Our Studio Story
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Featured Drops (Light Mist Background) -->
+      <div class="bg-mist text-slateText py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-anemo block mb-2">Limited Batch Release</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-jade mb-4">Featured Drops</h2>
+            <p class="text-slateText/80 text-sm sm:text-base">
+              Signature pieces crafted with heavyweight fabrics, gold-plated hard enamel, and holographic finishes.
+            </p>
+          </div>
+
+          <!-- 3-Column Featured Grid -->
+          <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Populated dynamically via JS from product catalog -->
+          </div>
+
+          <div class="text-center mt-12">
+            <button onclick="navigateTo('shop')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-jade hover:bg-anemo text-white font-semibold text-sm transition-all shadow-md">
+              <span>View All 8 Items in Store</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Studio Promise (Dark Obsidian Section) -->
+      <div class="bg-obsidian text-white py-16 sm:py-20 border-t border-anemo/25">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Promise 1 -->
+            <div class="p-8 rounded-3xl bg-obsidianLight border border-anemo/30 hover:border-gold/50 transition-all shadow-lg flex flex-col sm:flex-row items-start gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-jade/60 border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-bold text-white mb-2">Handcrafted Fan Art</h3>
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                  Every design is illustrated from scratch by fellow Travelers who love Liyue's guardian adeptus.
+                </p>
+              </div>
+            </div>
+
+            <!-- Promise 2 -->
+            <div class="p-8 rounded-3xl bg-obsidianLight border border-anemo/30 hover:border-gold/50 transition-all shadow-lg flex flex-col sm:flex-row items-start gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-jade/60 border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-bold text-white mb-2">Worldwide Shipping</h3>
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                  Carefully packaged with custom backing cards and tracking on every order.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: SHOP ALL                                                    -->
+    <!-- =================================================================== -->
+    <section id="page-shop" class="page-view bg-mist text-slateText min-h-screen">
+      <!-- Shop Header -->
+      <div class="bg-obsidian text-white py-14 border-b border-anemo/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold block mb-2">Official Fan Catalog</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">Shop All Merch</h1>
+          <p class="max-w-xl mx-auto text-gray-300 text-sm sm:text-base">
+            Browse subtle embroidered apparel, gold-plated enamel pins, shaker charms, and holographic prints.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs & Product Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Category Filter Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="Product Categories">
+          <button onclick="filterProducts('All')" data-category="All" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-jade text-white shadow-md transition-all">
+            All (8)
+          </button>
+          <button onclick="filterProducts('Apparel')" data-category="Apparel" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slateText hover:bg-jade/10 border border-gray-200 transition-all">
+            Apparel (3)
+          </button>
+          <button onclick="filterProducts('Pins & Accessories')" data-category="Pins & Accessories" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slateText hover:bg-jade/10 border border-gray-200 transition-all">
+            Pins & Accessories (3)
+          </button>
+          <button onclick="filterProducts('Prints & Stickers')" data-category="Prints & Stickers" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slateText hover:bg-jade/10 border border-gray-200 transition-all">
+            Prints & Stickers (2)
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: ABOUT THE STUDIO                                            -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="page-view bg-mist text-slateText min-h-screen">
+      <!-- Top Banner -->
+      <div class="bg-obsidian text-white py-16 border-b border-anemo/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-anemoLight block mb-2">Adeptus Craftsmanship</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+            The Story Behind Vigilant Yaksha Studio
+          </h1>
+        </div>
+      </div>
+
+      <!-- Story Content -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-gray-200/80">
+          
+          <!-- =========================================================== -->
+          <!-- MEET THE CREATOR SECTION (Integrated Reference Style)      -->
+          <!-- =========================================================== -->
+          <div class="mb-14 pb-12 border-b border-gray-200">
+            <div class="text-center mb-8">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold block mb-2">✦ Meet the Creator ✦</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian">The Mind Behind the Studio</h2>
+            </div>
+
+            <!-- Creator Profile Card -->
+            <div class="max-w-md mx-auto bg-obsidian rounded-2xl p-6 sm:p-8 border border-jade/30 shadow-2xl text-center">
+              <div class="relative mb-6 rounded-xl overflow-hidden border-2 border-jade shadow-lg">
+                <!-- Replace the src URL below with your own direct image link -->
+                <img src="https://cdn.discordapp.com/attachments/1543644011124756580/1576917390070120570/rn_image_picker_lib_temp_13dc2e57-e771-447d-8d80-ff64d7491264.jpg?ex=6b0eaa43&is=6b0d58c3&hm=27e15969f15a2f2df8f4ff1c282bed4aa7b7f12ae4330b4a9508ff2fedfa9b02&" alt="Creator Profile" class="w-full h-auto object-cover">
+                <div class="absolute bottom-3 left-3 bg-obsidian/90 text-gold border border-gold/40 px-3 py-1 text-xs font-semibold rounded-full tracking-wide shadow-md">
+                  • Creator & Owner
+                </div>
+              </div>
+
+              <div class="text-left">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-3">
+                  Hello, I'm <span class="text-gold">Ann Brenyll Esperon</span>
+                </h3>
+                <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                  As the creator and owner of <strong class="text-gold">Vigilant Yaksha Studio</strong>, I started this fan shop because every traveler and Xiao main deserves high-end, subtle merchandise that captures the quiet strength of Liyue's last remaining Yaksha.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- =========================================================== -->
+
+          <!-- Decorative Emblem Header -->
+          <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-100">
+            <div class="w-14 h-14 rounded-2xl bg-jade flex items-center justify-center text-gold shrink-0 shadow-md">
+              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+                <path d="M16 3L27 16L16 29L5 16L16 3Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 8L22 16L16 24L10 16L16 8Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-jade">Subtle Lore, Everyday Wear</h2>
+              <p class="text-sm text-anemo font-medium">Founded by Travelers & Xiao Mains</p>
+            </div>
+          </div>
+
+          <p class="text-slateText text-base sm:text-lg leading-relaxed mb-8">
+            Vigilant Yaksha Studio started with a simple goal: to create subtle, high-quality merchandise inspired by Xiao that fans can wear anywhere. From minimalist embroidered apparel to detailed gold-plated enamel pins, every piece celebrates the lore, aesthetics, and quiet strength of Liyue's last remaining Yaksha.
+          </p>
+
+          <!-- Design Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 my-10">
+            <div class="p-5 rounded-2xl bg-mist border border-jade/15">
+              <div class="text-anemo font-bold text-sm uppercase tracking-wider mb-1">01. Lore Motifs</div>
+              <p class="text-xs sm:text-sm text-slateText/85 leading-relaxed">
+                Inspired by the Yaksha mask, Primordial Jade Winged-Spear, Qingxin blossoms, and Almond Tofu.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-mist border border-jade/15">
+              <div class="text-anemo font-bold text-sm uppercase tracking-wider mb-1">02. Collector Quality</div>
+              <p class="text-xs sm:text-sm text-slateText/85 leading-relaxed">
+                400gsm heavyweight cotton, Pantone-matched hard enamel, and archival holographic cardstock.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-mist border border-jade/15">
+              <div class="text-anemo font-bold text-sm uppercase tracking-wider mb-1">03. Fan-First</div>
+              <p class="text-xs sm:text-sm text-slateText/85 leading-relaxed">
+                Small-batch production with custom collector backing cards included with every pin and charm.
+              </p>
+            </div>
+          </div>
+
+          <!-- Fan Merch Disclaimer Box -->
+          <div class="p-6 rounded-2xl bg-obsidian text-gray-300 border-l-4 border-gold">
+            <div class="text-xs font-bold uppercase tracking-widest text-gold mb-1">Fan Merchandise Disclaimer</div>
+            <p class="text-sm leading-relaxed">
+              Vigilant Yaksha Studio is an independent fan-run shop. All designs are fan-made creations. Genshin Impact and Xiao are trademarks of HoYoverse / COGNOSPHERE.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: FAQ & SHIPPING                                              -->
+    <!-- =================================================================== -->
+    <section id="page-faq" class="page-view bg-mist text-slateText min-h-screen">
+      <!-- Top Banner -->
+      <div class="bg-obsidian text-white py-16 border-b border-anemo/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold block mb-2">Support & Policies</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3">FAQ & Shipping</h1>
+          <p class="text-gray-300 text-sm sm:text-base">
+            Everything you need to know about order processing, tracking, and getting in touch.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="space-y-4">
+          <!-- FAQ Item 1 -->
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+              <span class="font-display font-bold text-lg text-jade">How long does shipping take?</span>
+              <span id="faq-icon-1" class="w-8 h-8 rounded-full bg-mist text-anemo flex items-center justify-center font-bold text-xl transition-transform duration-200 rotate-45">+</span>
+            </button>
+            <div id="faq-body-1" class="px-6 pb-6 text-slateText text-base leading-relaxed border-t border-gray-100 pt-4">
+              In-stock items ship within <strong>3–5 business days</strong>. Pre-order items take <strong>4–6 weeks</strong> for production. Once dispatched, domestic orders typically arrive in 3–7 business days and international orders arrive in 1–3 weeks depending on customs.
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+              <span class="font-display font-bold text-lg text-jade">Where do you ship?</span>
+              <span id="faq-icon-2" class="w-8 h-8 rounded-full bg-mist text-anemo flex items-center justify-center font-bold text-xl transition-transform duration-200">+</span>
+            </button>
+            <div id="faq-body-2" class="hidden px-6 pb-6 text-slateText text-base leading-relaxed border-t border-gray-100 pt-4">
+              We ship both <strong>locally and internationally</strong> with tracking included. Every parcel is securely packed in bubble mailers or sturdy boxes with custom Vigilant Yaksha Studio backing cards.
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+              <span class="font-display font-bold text-lg text-jade">How can I contact you?</span>
+              <span id="faq-icon-3" class="w-8 h-8 rounded-full bg-mist text-anemo flex items-center justify-center font-bold text-xl transition-transform duration-200">+</span>
+            </button>
+            <div id="faq-body-3" class="hidden px-6 pb-6 text-slateText text-base leading-relaxed border-t border-gray-100 pt-4">
+              Reach out via Instagram/X <strong class="text-anemo">@VigilantYakshaStudio</strong> or email <a href="mailto:hello@vigilantyakshastudio.com" class="text-anemo underline font-semibold hover:text-jade">hello@vigilantyakshastudio.com</a>. Please include your order number if you are inquiring about an existing shipment!
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div class="mt-10 p-8 rounded-3xl bg-obsidian text-white border border-anemo/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-xl font-bold text-gold mb-1">Need custom order assistance?</h3>
+            <p class="text-sm text-gray-300">We respond to all Traveler inquiries within 24–48 hours.</p>
+          </div>
+          <a href="mailto:hello@vigilantyakshastudio.com" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-anemo hover:bg-anemoLight text-white font-semibold text-sm transition-all shrink-0">
+            Email the Studio
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian text-gray-300 border-t border-anemo/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-800">
+        <!-- Brand Info -->
+        <div>
+          <div class="font-display font-bold text-xl text-white mb-2">Vigilant Yaksha Studio</div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Fan-made apparel, gold-plated enamel pins, and art inspired by the Conqueror of Demons.
+          </p>
+          <div class="inline-flex items-center gap-2 text-sm font-semibold text-anemoLight">
+            <span>Instagram / X:</span>
+            <span class="text-gold">@VigilantYakshaStudio</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('shop')" class="hover:text-gold transition-colors">Shop All</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold transition-colors">About the Studio</button></li>
+            <li><button onclick="navigateTo('faq')" class="hover:text-gold transition-colors">FAQ & Shipping</button></li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer -->
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-gold mb-3">Fan-Merch Disclaimer</h4>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Vigilant Yaksha Studio is an independent fan-run shop. All designs are fan-made creations. Genshin Impact and Xiao are trademarks of HoYoverse / COGNOSPHERE.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <span>&copy; 2026 Vigilant Yaksha Studio. All rights reserved.</span>
+        <span>Crafted for Travelers across Teyvat.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT SHOPPING CART DRAWER                                        -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cart-drawer" aria-label="Shopping Cart" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian text-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-anemo/40 flex flex-col shadow-2xl">
+    <!-- Cart Header -->
+    <div class="p-6 border-b border-gray-800 flex items-center justify-between bg-obsidianLight">
+      <div class="flex items-center gap-2.5">
+        <span class="text-gold text-lg">✦</span>
+        <h2 class="font-display text-xl font-bold text-white">Your Satchel</h2>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer / Subtotal -->
+    <div class="p-6 border-t border-gray-800 bg-obsidianLight space-y-4">
+      <div class="flex items-center justify-between text-sm text-gray-300">
+        <span>Shipping</span>
+        <span class="text-anemoLight font-medium">Calculated at checkout</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="text-gold font-display text-2xl">$0.00</span>
+      </div>
+      <button id="checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-4 rounded-2xl bg-anemo hover:bg-anemoLight disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-bold text-base tracking-wide shadow-lg transition-all">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SIMULATED CHECKOUT MODAL (NO alert()/confirm() USED)                  -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-obsidianLight border border-gold/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-white shadow-2xl relative">
+      <button onclick="closeCheckoutModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Step 1: Checkout Form -->
+      <div id="checkout-form-view">
+        <div class="text-xs font-bold uppercase tracking-widest text-anemoLight mb-1">Vigilant Yaksha Studio</div>
+        <h3 class="font-display text-2xl font-bold text-white mb-4">Complete Your Order</h3>
+        
+        <form onsubmit="submitOrder(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Traveler Name</label>
+            <input type="text" required placeholder="e.g. Aether / Lumine" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-anemoLight focus:outline-none text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Email for Tracking</label>
+            <input type="email" required placeholder="traveler@teyvat.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-anemoLight focus:outline-none text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Shipping Region</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-anemoLight focus:outline-none text-white text-sm">
+              <option>Local / Domestic Standard ($4.00)</option>
+              <option>International Tracked ($10.00)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-obsidian border border-anemo/30 flex items-center justify-between">
+            <span class="text-sm text-gray-300">Order Total:</span>
+            <span id="modal-total" class="font-display text-xl font-bold text-gold">$0.00</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-anemo hover:bg-anemoLight text-white font-bold text-sm tracking-wide shadow-lg transition-all">
+            Place Fan Merch Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Order Confirmation View -->
+      <div id="checkout-success-view" class="hidden text-center py-4">
+        <div class="w-16 h-16 rounded-full bg-jade border-2 border-gold text-gold flex items-center justify-center mx-auto mb-5">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white mb-2">Order Confirmed!</h3>
+        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+          Thank you for supporting <strong class="text-gold">Vigilant Yaksha Studio</strong>! Your demo order has been recorded and a confirmation receipt would be sent to your email.
+        </p>
+        <button onclick="closeCheckoutModal()" class="w-full py-3.5 rounded-xl bg-jade hover:bg-anemo text-white font-semibold text-sm transition-all">
+          Continue Browsing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="px-5 py-3 rounded-2xl bg-jade border border-gold/60 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5">
+      <span class="text-gold">✦</span>
+      <span id="toast-message">Added to your satchel</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & CUSTOM SVG ILLUSTRATIONS               -->
+  <!-- ===================================================================== -->
+  <script>
+    // Custom SVG Vector Artwork for each of the 8 Xiao Merchandise Products
+    const PRODUCT_SVGS = {
+      pin: `
+        <svg viewBox="0 0 200 200" class="w-full h-full animate-float" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3E5AB"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#997A15"/>
+            </linearGradient>
+            <linearGradient id="jadeEnamel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1F8A70"/>
+              <stop offset="100%" stop-color="#0F4C45"/>
+            </linearGradient>
+          </defs>
+          <!-- Backing Diamond -->
+          <polygon points="100,18 176,100 100,182 24,100" fill="#181C20" stroke="url(#goldTrim)" stroke-width="5"/>
+          <polygon points="100,32 162,100 100,168 38,100" fill="url(#jadeEnamel)" stroke="url(#goldTrim)" stroke-width="2.5"/>
+          <!-- Yaksha Mask Stylized Silhouette -->
+          <path d="M72 72 L85 52 L96 68 L104 68 L115 52 L128 72 L134 106 L100 144 L66 106 Z" fill="#181C20" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Fierce Gold Eyes & Forehead Mark -->
+          <polygon points="100,72 106,82 100,90 94,82" fill="url(#goldTrim)"/>
+          <path d="M76 96 L92 102 L78 108 Z" fill="#2BB392" stroke="url(#goldTrim)" stroke-width="1.5"/>
+          <path d="M124 96 L108 102 L122 108 Z" fill="#2BB392" stroke="url(#goldTrim)" stroke-width="1.5"/>
+          <!-- Fangs -->
+          <path d="M84 122 L88 112 L94 122 M106 122 L112 112 L116 122" stroke="url(#goldTrim)" stroke-width="2.5" fill="none"/>
+        </svg>
+      `,
+      sweatshirt: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <!-- Black Crewneck Sweatshirt Fallback SVG -->
+          <path d="M64 46 Q100 58 136 46 L176 78 L158 136 L142 130 L144 170 L56 170 L58 130 L42 136 L24 78 Z" fill="#121518" stroke="#1F8A70" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Ribbed Crewneck Collar -->
+          <path d="M66 46 Q100 66 134 46 Q100 54 66 46 Z" fill="#181C20" stroke="#2BB392" stroke-width="2"/>
+          <!-- Turquoise Yaksha Mask & Spears Chest Embroidery -->
+          <path d="M82 88 L90 74 L97 84 L103 84 L110 74 L118 88 L121 110 L100 132 L79 110 Z" fill="#0F4C45" stroke="#2BB392" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="74" y1="74" x2="124" y2="128" stroke="#2BB392" stroke-width="2"/>
+          <line x1="126" y1="74" x2="76" y2="128" stroke="#2BB392" stroke-width="2"/>
+          <!-- Turquoise Left Sleeve Emblem -->
+          <path d="M156 96 L163 106 L156 116 L149 106 Z" fill="#2BB392"/>
+          <!-- Ribbed Bottom Hem -->
+          <rect x="56" y="160" width="88" height="10" fill="#181C20"/>
+        </svg>
+      `,
+      print: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="holoSky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F4C45"/>
+              <stop offset="50%" stop-color="#181C20"/>
+              <stop offset="100%" stop-color="#1F8A70"/>
+            </linearGradient>
+          </defs>
+          <!-- A4 Art Print Cardstock -->
+          <rect x="44" y="20" width="112" height="160" rx="6" fill="url(#holoSky)" stroke="#D4AF37" stroke-width="3.5"/>
+          <rect x="52" y="28" width="96" height="144" rx="3" fill="none" stroke="#2BB392" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Full Moon & Liyue Peaks -->
+          <circle cx="100" cy="68" r="24" fill="#F3E5AB" opacity="0.9"/>
+          <path d="M52 148 L78 96 L98 128 L120 88 L148 148 Z" fill="#0B2E2A"/>
+          <path d="M52 162 L88 118 L114 144 L136 114 L148 162 Z" fill="#181C20"/>
+          <!-- Holographic Star Foil Sparkles -->
+          <path d="M72 46 L74 52 L80 54 L74 56 L72 62 L70 56 L64 54 L70 52 Z" fill="#D4AF37"/>
+          <path d="M130 58 L132 63 L137 65 L132 67 L130 72 L128 67 L123 65 L128 63 Z" fill="#2BB392"/>
+          <path d="M100 132 L102 138 L108 140 L102 142 L100 148 L98 142 L92 140 L98 138 Z" fill="#D4AF37"/>
+        </svg>
+      `,
+      crewneck: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sage-Green Crewneck Sweatshirt -->
+          <path d="M64 46 Q100 58 136 46 L176 78 L158 136 L142 130 L144 170 L56 170 L58 130 L42 136 L24 78 Z" fill="#4D7C72" stroke="#0F4C45" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Ribbed Collar -->
+          <path d="M66 46 Q100 66 134 46 Q100 54 66 46 Z" fill="#2F574F" stroke="#0F4C45" stroke-width="2.5"/>
+          <!-- Minimalist Chest Embroidery (Qingxin Flower + Gold Diamond) -->
+          <circle cx="118" cy="84" r="10" fill="none" stroke="#F4F7F6" stroke-width="1.8"/>
+          <circle cx="118" cy="84" r="3" fill="#D4AF37"/>
+          <line x1="108" y1="84" x2="128" y2="84" stroke="#F4F7F6" stroke-width="1.5"/>
+          <line x1="118" y1="74" x2="118" y2="94" stroke="#F4F7F6" stroke-width="1.5"/>
+          <!-- Ribbed Bottom Hem -->
+          <rect x="56" y="160" width="88" height="10" fill="#2F574F"/>
+        </svg>
+      `,
+      tee: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <!-- Oversized Graphic Tee -->
+          <path d="M66 42 Q100 54 134 42 L174 68 L156 102 L140 94 L142 172 L58 172 L60 94 L44 102 L26 68 Z" fill="#22282E" stroke="#181C20" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Screen-Printed Back Graphic (Anemo Swirl + Spear Motif) -->
+          <circle cx="100" cy="112" r="28" fill="none" stroke="#1F8A70" stroke-width="3" stroke-dasharray="14 6"/>
+          <line x1="100" y1="68" x2="100" y2="156" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="100,62 108,78 100,74 92,78" fill="#2BB392"/>
+          <polygon points="100,98 114,112 100,126 86,112" fill="#0F4C45" stroke="#D4AF37" stroke-width="2"/>
+        </svg>
+      `,
+      shaker: `
+        <svg viewBox="0 0 200 200" class="w-full h-full animate-float" xmlns="http://www.w3.org/2000/svg">
+          <!-- Keychain Clasp & Ring -->
+          <circle cx="100" cy="26" r="10" fill="none" stroke="#D4AF37" stroke-width="3.5"/>
+          <rect x="96" y="36" width="8" height="14" rx="2" fill="#D4AF37"/>
+          <!-- Clear Epoxy Acrylic Border -->
+          <rect x="54" y="50" width="92" height="122" rx="24" fill="rgba(43,179,146,0.18)" stroke="#2BB392" stroke-width="4"/>
+          <rect x="62" y="58" width="76" height="106" rx="18" fill="#181C20" stroke="#D4AF37" stroke-width="2"/>
+          <!-- Floating Almond Tofu Cubes Inside Shaker -->
+          <polygon points="82,126 98,120 108,132 92,138" fill="#F4F7F6" stroke="#D4AF37" stroke-width="1.5"/>
+          <polygon points="106,136 122,130 130,142 114,148" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5"/>
+          <polygon points="74,144 88,138 96,150 82,156" fill="#E2E8F0" stroke="#1F8A70" stroke-width="1.5"/>
+          <!-- Mini Yaksha Mask Top Emblem -->
+          <path d="M84 74 L100 66 L116 74 L112 96 L100 106 L88 96 Z" fill="#0F4C45" stroke="#D4AF37" stroke-width="2"/>
+          <circle cx="93" cy="84" r="2.5" fill="#2BB392"/>
+          <circle cx="107" cy="84" r="2.5" fill="#2BB392"/>
+        </svg>
+      `,
+      pinset: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <!-- Backing Card -->
+          <rect x="34" y="32" width="132" height="136" rx="12" fill="#181C20" stroke="#D4AF37" stroke-width="2.5"/>
+          <!-- Pin 1: Jade Spear Tip -->
+          <g transform="translate(68, 74)">
+            <polygon points="0,-24 14,0 0,24 -14,0" fill="#1F8A70" stroke="#D4AF37" stroke-width="2.5"/>
+            <line x1="0" y1="-16" x2="0" y2="16" stroke="#F3E5AB" stroke-width="2"/>
+          </g>
+          <!-- Pin 2: Qingxin Flower -->
+          <g transform="translate(132, 74)">
+            <circle cx="0" cy="-10" r="8" fill="#F4F7F6" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="10" cy="4" r="8" fill="#F4F7F6" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="-10" cy="4" r="8" fill="#F4F7F6" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="0" cy="0" r="5" fill="#2BB392"/>
+          </g>
+          <!-- Pin 3: Anemo Vision Diamond -->
+          <g transform="translate(100, 128)">
+            <polygon points="0,-22 22,0 0,22 -22,0" fill="#0F4C45" stroke="#D4AF37" stroke-width="3"/>
+            <circle cx="0" cy="0" r="8" fill="#2BB392"/>
+          </g>
+        </svg>
+      `,
+      stickers: `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <!-- Vinyl Sticker Sheet -->
+          <rect x="40" y="22" width="120" height="156" rx="10" fill="#E6EFECE0" stroke="#0F4C45" stroke-width="3"/>
+          <!-- Sticker 1: Almond Tofu Bowl -->
+          <g transform="translate(74, 62)">
+            <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#1F8A70" stroke-width="2"/>
+            <path d="M-14 2 Q0 16 14 2 Z" fill="#0F4C45"/>
+            <rect x="-8" y="-8" width="8" height="8" fill="#F4F7F6" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="1" y="-6" width="8" height="8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5"/>
+          </g>
+          <!-- Sticker 2: Mini Yaksha Chibi Mask -->
+          <g transform="translate(126, 62)">
+            <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#1F8A70" stroke-width="2"/>
+            <polygon points="0,-14 14,-2 10,12 -10,12 -14,-2" fill="#181C20" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="-5" cy="0" r="2.5" fill="#2BB392"/>
+            <circle cx="5" cy="0" r="2.5" fill="#2BB392"/>
+          </g>
+          <!-- Sticker 3: Anemo Feather -->
+          <g transform="translate(74, 114)">
+            <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#1F8A70" stroke-width="2"/>
+            <path d="M-10 10 Q0 -14 12 -10 Q10 4 -10 10 Z" fill="#2BB392" stroke="#0F4C45" stroke-width="1.5"/>
+          </g>
+          <!-- Sticker 4: Gold Primogem / Star -->
+          <g transform="translate(126, 114)">
+            <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#1F8A70" stroke-width="2"/>
+            <path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z" fill="#D4AF37"/>
+          </g>
+          <!-- Bottom Sheet Label -->
+          <rect x="58" y="148" width="84" height="14" rx="7" fill="#0F4C45"/>
+        </svg>
+      `
+    };
+
+    // Complete 8-Item Catalog
+    const PRODUCTS = [
+      {
+        id: 'bane-enamel-pin',
+        name: 'Bane of All Evil Enamel Pin',
+        price: 350.00,
+        category: 'Pins & Accessories',
+        featured: true,
+        badge: 'Bestseller',
+        description: 'Hard enamel, gold-plated, 2.5 inches with dual rubber clutches.',
+        image: 'https://www.curiocavern.com/cdn/shop/files/2-DSC03779.jpg?v=1743703534&width=1946'
+      },
+      {
+        id: 'alatus-sweatshirt',
+        name: 'Alatus Embroidered Sweatshirt',
+        price: 1200.00,
+        category: 'Apparel',
+        featured: true,
+        badge: 'Heavyweight 400gsm',
+        description: 'Heavyweight 400gsm black cotton crewneck with detailed turquoise Yaksha mask & spears chest embroidery and matching sleeve emblem.',
+        image: 'https://i.etsystatic.com/54550784/r/il/a49f24/7523865549/il_fullxfull.7523865549_9adn.jpg?v=1743703534&width=1946'
+      },
+      {
+        id: 'liyue-vigil-print',
+        name: 'Liyue Vigil Holographic Print',
+        price: 200.00,
+        category: 'Prints & Stickers',
+        featured: false,
+        badge: 'Star-Foil Finish',
+        description: 'A4 size (8.3" x 11.7") on 300gsm matte cardstock with star-foil finish.',
+        image: 'https://i.etsystatic.com/60070711/r/il/912412/7376353545/il_fullxfull.7376353545_q5gr.jpg?v=1743703534&width=1946'
+      },
+      {
+       id: 'adeptus-knit-cardigan',
+       name: 'Adeptus Cloud-Swirl Knit Cardigan',
+       price: 1400.00,
+       category: 'Apparel',
+       featured: true,
+       badge: 'New',
+      description: 'Split white and deep jade knit cardigan with Anemo cloud sleeve motifs and jade buttons.',
+      image: 'https://cdn.shopify.com/s/files/1/0655/7116/0322/files/exiaosleevesnicesmall_1024x1024.jpg?v=1671921690'
+      },
+      {
+        id: 'karmic-winds-tee',
+        name: 'Karmic Winds Graphic Tee',
+        price: 650.00,
+        category: 'Apparel',
+        featured: false,
+        badge: '100% Cotton',
+        description: '100% combed cotton, screen-printed back graphic.',
+        image: 'https://i.etsystatic.com/48011779/r/il/83f81b/6425539897/il_fullxfull.6425539897_rvje.jpg?v=1743703534&width=1946'
+      },
+      {
+        id: 'yaksha-shaker-charm',
+        name: 'Yaksha Mask Acrylic Shaker Charm',
+        price: 380.00,
+        category: 'Pins & Accessories',
+        featured: false,
+        badge: 'Interactive Shaker',
+        description: '3-inch double-sided epoxy charm with floating almond tofu pieces.',
+        image: 'https://i.etsystatic.com/19581701/r/il/7d507d/5288280215/il_570xN.5288280215_ages.jpg?v=1743703534&width=1946'
+      },
+      {
+  id: 'yaksha-press-on-nails',
+  name: 'Vigilant Yaksha Custom Press-On Nails',
+  price: 450.00,
+  category: 'Pins & Accessories',
+  featured: false,
+  badge: 'Handmade',
+  description: 'Hand-painted 10-piece press-on nail set featuring Xiao portrait art, Qingxin florals, Yaksha kanji, and emerald heart gems.',
+  image: 'https://i.redd.it/t5zt8p964e0b1.jpg?v=1743703534&width=1946'
+},
+      {
+  id: 'xiao-sticker-sheet',
+  name: 'Xiao Chibi Sticker Set',
+  price: 150.00,
+  category: 'Prints & Stickers',
+  featured: false,
+  badge: 'Popular',
+  description: 'Set of 9 die-cut chibi Xiao expression stickers including mask poses and peaceful moments.',
+  image: 'https://down-ph.img.susercontent.com/file/ba42070b8c76f3a379065215ce0fbaa3'
+},
+
+    ];
+
+    // Shopping Cart State
+    let cart = [];
+    let currentCategory = 'All';
+
+    // Initialize Storefront on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedProducts();
+      renderShopProducts('All');
+      updateCartUI();
+    });
+
+    // Multi-Page Navigation Handler
+    function navigateTo(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show target page
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update Desktop Nav Styles
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-white bg-jade/60 border border-anemo/40';
+        } else {
+          btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-obsidianLight transition-all';
+        }
+      });
+
+      // Update Mobile Nav Styles
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.className = 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-jade/60 text-white';
+        } else {
+          btn.className = 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-obsidianLight';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Create Product Card HTML
+    function createProductCardHTML(product) {
+      const mediaHTML = product.image
+        ? `
+          <div class="relative h-56 bg-obsidian overflow-hidden">
+            <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-obsidian/85 text-gold border border-gold/40 backdrop-blur-xs">
+              ${product.badge}
+            </span>
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full bg-gradient-to-br from-obsidian via-obsidianLight to-jade/90 p-6 flex items-center justify-center">
+              <div class="w-40 h-40">${product.svg}</div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="relative h-56 bg-gradient-to-br from-obsidian via-obsidianLight to-jade/90 p-6 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-obsidian/80 text-gold border border-gold/40">
+              ${product.badge}
+            </span>
+            <div class="w-40 h-40">
+              ${product.svg}
+            </div>
+          </div>
+        `;
+
+      return `
+        <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Product Visual Stage -->
+          ${mediaHTML}
+
+          <!-- Product Info -->
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-anemo mb-1">
+                ${product.category}
+              </div>
+              <h3 class="font-display text-lg font-bold text-jade leading-snug mb-2">
+                ${product.name}
+              </h3>
+              <p class="text-slateText/80 text-sm leading-relaxed mb-5">
+                ${product.description}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+              <span class="font-display text-xl font-bold text-obsidian">
+                ₱${product.price.toFixed(2)}
+              </span>
+              <button onclick="addToCart('${product.id}')" class="px-4 py-2.5 rounded-xl bg-jade hover:bg-anemo active:scale-95 text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Render Featured Drops on Home Page
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featured-grid');
+      const featured = PRODUCTS.filter(p => p.featured);
+      container.innerHTML = featured.map(createProductCardHTML).join('');
+    }
+
+    // Render Shop All Products with Category Filter
+    function renderShopProducts(category) {
+      currentCategory = category;
+      const container = document.getElementById('shop-grid');
+      const filtered = category === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === category);
+
+      container.innerHTML = filtered.map(createProductCardHTML).join('');
+
+      // Update active category button styles
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        if (btn.dataset.category === category) {
+          btn.className = 'category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-jade text-white shadow-md transition-all';
+        } else {
+          btn.className = 'category-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slateText hover:bg-jade/10 border border-gray-200 transition-all';
+        }
+      });
+    }
+
+    function filterProducts(category) {
+      renderShopProducts(category);
+    }
+
+    // Shopping Cart Functions
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.name}" to your satchel`);
+    }
+
+    function updateQuantity(productId, delta) {
+      const itemIndex = cart.findIndex(item => item.id === productId);
+      if (itemIndex === -1) return;
+
+      cart[itemIndex].quantity += delta;
+      if (cart[itemIndex].quantity <= 0) {
+        cart.splice(itemIndex, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      badge.textContent = totalItems;
+      subtotalEl.textContent = `₱${subtotal.toFixed(2)}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-gray-400">
+            <div class="w-16 h-16 rounded-2xl bg-obsidianLight border border-gray-800 flex items-center justify-center mb-4 text-anemo">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-display text-lg text-white mb-1">Your satchel is empty</p>
+            <p class="text-sm max-w-xs mb-6">Explore our Xiao apparel, enamel pins, and holographic prints to add items.</p>
+            <button onclick="toggleCart(false); navigateTo('shop')" class="px-5 py-2.5 rounded-xl bg-jade hover:bg-anemo text-white text-sm font-semibold transition-all">
+              Browse Merch
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-2xl bg-obsidianLight border border-gray-800 flex items-center gap-4">
+          <div class="w-16 h-16 rounded-xl bg-obsidian overflow-hidden shrink-0 border border-anemo/30 flex items-center justify-center">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-12 h-12">${item.svg}</div>`
+              : `<div class="w-12 h-12">${item.svg}</div>`
+            }
+          </div>
+          <div class="flex-grow min-w-0">
+            <h4 class="font-display text-sm font-bold text-white truncate">${item.name}</h4>
+            <div class="text-gold font-semibold text-sm mt-0.5">₱${(item.price * item.quantity).toFixed(2)}</div>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateQuantity('${item.id}', -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg bg-obsidian hover:bg-jade text-white font-bold text-sm flex items-center justify-center border border-gray-700">-</button>
+              <span class="text-xs font-semibold w-6 text-center">${item.quantity}</span>
+              <button onclick="updateQuantity('${item.id}', 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-lg bg-obsidian hover:bg-jade text-white font-bold text-sm flex items-center justify-center border border-gray-700">+</button>
+            </div>
+          </div>
+          <button onclick="removeFromCart('${item.id}')" aria-label="Remove item" class="p-2 text-gray-500 hover:text-red-400 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // Checkout Modal Functions
+    function openCheckoutModal() {
+      toggleCart(false);
+      const modal = document.getElementById('checkout-modal');
+      const formView = document.getElementById('checkout-form-view');
+      const successView = document.getElementById('checkout-success-view');
+      const modalTotal = document.getElementById('modal-total');
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      modalTotal.textContent = `₱${subtotal.toFixed(2)}`;
+
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = [];
+      updateCartUI();
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(index) {
+      const body = document.getElementById(`faq-body-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.classList.add('rotate-45');
+      } else {
+        body.classList.add('hidden');
+        icon.classList.remove('rotate-45');
+      }
+    }
+
+    // Toast Notification
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+  </script>
+</body>
+</html>
